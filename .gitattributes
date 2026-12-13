@@ -1,0 +1,17 @@
+# Normalise line endings in text so a clone is byte-identical across platforms.
+* text=auto eol=lf
+
+# Experimental records are compared by hash. Never let a checkout rewrite them.
+*.jsonl -text
+*.csv   -text
+*.json  -text
+
+# Binary.
+*.xlsx binary
+*.xls  binary
+*.png  binary
+*.zip  binary
+
+# Java importers (01_): the Gradle wrapper.
+*.jar  binary
+*.bat  text eol=crlf

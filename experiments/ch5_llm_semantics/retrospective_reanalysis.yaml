@@ -1,0 +1,138 @@
+# Retrospective re-analysis of existing reviewer A and B records.
+# Distinct from new_challenge and from the original Stage D cohort.
+# The source files are study instruments and are not distributed. The names below are neutral
+# placeholders for the twelve OpenClinica CRF files and the REDCap dictionaries.
+
+dataset_mode: legacy_reviewed_reanalysis
+experiment_id: ch5_llm_retrospective_reviewed_v1
+amendment_version: 1.0.0
+reference_strategy: two_existing_reviewers_separate
+new_human_review_required: false
+wording_relative_reference_available: false
+score_reviewers_separately: true
+derive_each_reviewer_separately: true
+agreement_subset_is_secondary: true
+inference_population_filter_by_reviewer_agreement: false
+n_pairs_target: 50
+secondary_classification_requested: true
+secondary_classification_blocks_primary: false
+evidence_compatibility_required: true
+
+reference_model_path: OVG_CRF_Reference_Model_v1_7_RC1_final_YM.xlsx
+reference_model_sha256: a9bab24bb305c127e33a1a2fb02639dcc3c3a5cdb26f4bfb091a92af15b45ddd
+authorised_source_roots:
+  - openclinica_source_01.xlsx
+  - openclinica_source_02.xlsx
+  - openclinica_source_03.xlsx
+  - openclinica_source_04.xlsx
+  - openclinica_source_05.xlsx
+  - openclinica_source_06.xlsx
+  - openclinica_source_07.xlsx
+  - openclinica_source_08.xlsx
+  - openclinica_source_09.xlsx
+  - openclinica_source_10.xlsx
+  - openclinica_source_11.xls
+  - openclinica_source_12.xls
+  - primary_candidates
+restricted_boundary_roots:
+  - experiments/ch5_llm_semantics/restricted
+work_dir: experiments/ch5_llm_semantics/work/retrospective
+source_scope:
+  permission: local_read_only_primary_preparation
+  approved_by: researcher
+  approved_at_utc: '2026-09-10T01:44:00Z'
+  participant_free_confirmed: true
+  classification_sources_included: false
+  live_model_permissions: false
+  openclinica_primary_files:
+    - openclinica_source_01.xlsx
+    - openclinica_source_02.xlsx
+    - openclinica_source_03.xlsx
+    - openclinica_source_04.xlsx
+    - openclinica_source_05.xlsx
+    - openclinica_source_06.xlsx
+    - openclinica_source_07.xlsx
+    - openclinica_source_08.xlsx
+    - openclinica_source_09.xlsx
+    - openclinica_source_10.xlsx
+    - openclinica_source_11.xls
+    - openclinica_source_12.xls
+  redcap_primary_directory: primary_candidates
+  redcap_source_pack_zip: null
+  note: >
+    Local read-only primary preparation of the twelve named OpenClinica files
+    and the complete REDCap dictionaries under dictionaries/primary_candidates.
+    Does not authorise classification-only forms, participant data, restricted
+    reviewer answers, model inference, model downloads, or external transmission.
+pair_manifest_path: experiments/ch5_llm_semantics/work/retrospective/prepared_case_manifest.json
+selection_manifest_path: null
+reference_analysis_root: null
+original_adjudicated_reference_path: null
+
+reference_version: 1.7-RC1
+framework_version: semantic-comparison-1.4.0
+form_representation_version: context-first-v1-context-2.0.0
+comparison_framework_version: semantic-comparison-1.4.0
+software_version: 0.1.1
+
+d4q_trigger_state: incompatible
+d7_enabled: false
+primary_repetition: 0
+n_repetitions: 1
+schedule_seed: 20260909
+concurrency: 1
+
+models:
+  - provider: mock
+    requested_id: mock
+    display_name: mock
+    local: true
+    verified: true
+  - provider: ollama
+    requested_id: qwen3.6:27b
+    display_name: local-qwen3.6-27b
+    endpoint: http://127.0.0.1:11434
+    local: true
+    disable_thinking: true
+    temperature: 0
+    max_output_tokens: 800
+    context_length: 8192
+    verified: true
+  - provider: openai
+    requested_id: gpt-5.4-2026-03-05
+    display_name: openai-gpt-5.4-dated
+    endpoint: https://api.openai.com/v1
+    local: false
+    api_key_env: OPENAI_API_KEY
+    reasoning_effort: low
+    max_output_tokens: 800
+    verified: false
+
+budget:
+  hosted_request_limit: null
+  hosted_cost_usd_limit: null
+  pricing_source: null
+  pricing_accessed: null
+  assume_cached_input_discount: false
+  local_cost_model: unavailable_unless_measured
+
+permissions:
+  live_execution: true
+  hosted_openai_approved: false
+  ollama_remote_endpoint_approved: false
+  send_research_metadata_to_hosted_model: false
+  budget_approved: false
+
+uncertainty:
+  reporting_mode: descriptive
+  bootstrap_enabled: false
+  bootstrap_resamples: 5000
+  bootstrap_seed: 20260909
+  grouping: lineage
+  grouping_approved: false
+
+# Freeze prerequisites are evaluated from work artefacts, not this static list.
+# unique_historical_identity_for_ambiguous_redcap_cases blocks only if the
+# prepared/frozen manifest contains REDCap cases. The 25 unresolved REDCap
+# identities remain unresolved and outside this OpenClinica freeze set.
+placeholders: []

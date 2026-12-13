@@ -1,0 +1,39 @@
+# Candidate semantic judgement providers for the Stage 20 benchmark.
+#
+# Candidates are DECLARED here, never discovered. Nothing in the codebase enumerates a
+# runtime's models, downloads one, or substitutes a different model when the one named below
+# is absent — a configured model that cannot be loaded is reported as an unavailable
+# candidate and the benchmark records it as such.
+#
+# Both models below were already present on the benchmarking machine. Neither was downloaded
+# for this stage.
+
+config_version: judgement-provider-config-1.0.0
+benchmark_dataset_id: OVG_instrument_gold_v0_1/development
+
+candidates:
+  # The practical local model: small enough to run beside the pipeline on ordinary hardware.
+  - provider_type: ollama
+    name: local-practical
+    model_identifier: qwen3:8b
+    endpoint: http://localhost:11434
+    local: true
+    temperature: 0.0
+    max_output_tokens: 600
+    context_length: 8192
+    # No seed. Fixing one would make three calls identical by construction and turn the
+    # stability figure into an artefact of the configuration rather than a measurement.
+    disable_thinking: true
+    request_timeout_seconds: 600
+
+  # The stronger local model: same family, materially larger.
+  - provider_type: ollama
+    name: local-large
+    model_identifier: qwen3.6:27b
+    endpoint: http://localhost:11434
+    local: true
+    temperature: 0.0
+    max_output_tokens: 600
+    context_length: 8192
+    disable_thinking: true
+    request_timeout_seconds: 900

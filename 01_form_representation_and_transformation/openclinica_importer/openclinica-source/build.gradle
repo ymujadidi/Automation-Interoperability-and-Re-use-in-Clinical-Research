@@ -1,0 +1,28 @@
+// OpenClinica 3 source model: the CRF design template (an Excel 97-2003 workbook with the sheets CRF,
+// Sections, Groups and Items) read verbatim. Knows nothing about the form language or Mauro.
+// Apache POI (HSSF) reads the .xls format; the plugin bundles it relocated (see mauro-plugin).
+// Test fixtures (TestCrf) write synthetic CRF workbooks in code, so no binary fixture is needed.
+apply plugin: 'java-test-fixtures'
+
+description = 'OpenClinica 3 CRF template source model and reader'
+
+dependencies {
+    implementation 'org.apache.poi:poi:5.4.1'
+    testFixturesImplementation 'org.apache.poi:poi:5.4.1'
+    testImplementation 'org.apache.poi:poi:5.4.1'
+}
+
+// Writes the synthetic example CRF template. Study CRF templates are never distributed, and the
+// repository ignores *.xls, so the example is generated rather than stored.
+//   gradlew :openclinica-source:writeSyntheticCrf -Poutput=<file.xls>
+tasks.register('writeSyntheticCrf', JavaExec) {
+    classpath = sourceSets.testFixtures.runtimeClasspath
+    mainClass = 'uk.ac.ox.formrepo.openclinica.source.SyntheticEnrolmentCrf'
+    workingDir = rootDir
+    argumentProviders.add({
+        if (!project.hasProperty('output')) {
+            throw new GradleException('Supply -Poutput=<file.xls>')
+        }
+        [project.property('output')]
+    } as CommandLineArgumentProvider)
+}

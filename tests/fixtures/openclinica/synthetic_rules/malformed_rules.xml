@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC FIXTURE. Deliberately malformed: the RuleDef element is never closed. -->
+<RuleImport>
+  <RuleAssignment>
+    <Target Context="OC_RULES_V1">SE_DIAG.F_DIAG.IG_OBS.I_PYREXIA_TEMP</Target>
+    <RuleRef OID="SYNTH_RULE_BROKEN"/>
+  </RuleAssignment>
+  <RuleDef OID="SYNTH_RULE_BROKEN" Name="Deliberately broken">
+    <Expression>SE_DIAG.F_DIAG.IG_OBS.I_PYREXIA eq "1"</Expression>
+</RuleImport>

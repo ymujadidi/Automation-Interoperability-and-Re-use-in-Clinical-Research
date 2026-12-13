@@ -1,0 +1,4 @@
+// The independent form language (thesis Chapter 3).
+// Deliberately has NO dependencies on REDCap or Mauro: it is the platform-independent
+// intermediate representation between the two.
+description = 'Independent form language: model, constraint grammar, validation, canonical form, diff'

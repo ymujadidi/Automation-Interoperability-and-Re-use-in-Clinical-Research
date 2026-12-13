@@ -1,0 +1,9 @@
+// Platform-neutral reconstruction vocabulary shared by every source platform: issues and their
+// severity, how each source property was carried (exact / approximate / preserved / unsupported),
+// plain-text conversion of rich-text labels, and the DesignReconstruction contract.
+// Depends on the form language only.
+description = 'Shared reconstruction vocabulary for source platforms'
+
+dependencies {
+    api project(':formlang')
+}

@@ -1,0 +1,38 @@
+{
+  "experiment": "final_diagnostic_wfs_cross_model",
+  "status": "frozen_ready_for_model_execution",
+  "classification_questions": 36,
+  "semantic_pairs": 12,
+  "classification_role_scoreable": 33,
+  "classification_domain_scoreable": 36,
+  "classification_intent_scoreable": 36,
+  "semantic_relation_counts": {
+    "conformsTo": 3,
+    "refines": 3,
+    "closeMatch": 3,
+    "doesNotMatch": 3
+  },
+  "representations": {
+    "W": "question wording only",
+    "F": "all canonical model-visible facts as flat labelled facts",
+    "S": "same canonical facts organised as Chapter 3 Form/Section/Question/Response/Constraint plus Chapter 4 occurrence/profile containment",
+    "canonical_fact_count": 36
+  },
+  "parity": {
+    "rows": 60,
+    "all_pass": true
+  },
+  "files": {
+    "final_diagnostic_classification_gold_frozen.csv": "be9fe5fe2e9c29acee5db01e33e02f0f97755c2d77e2e1ca6162da90427b8203",
+    "final_diagnostic_semantic_gold_frozen.csv": "60f248fdcadf497e737ef30f1d95c226a5008f21e371a539fc3e4300b587c9f6",
+    "final_diagnostic_wfs_classification_inputs.jsonl": "87de004e55bbf0f5fb06805073a04e3dc35af0b5812c19162eb8bd36abbab342",
+    "final_diagnostic_wfs_semantic_inputs.jsonl": "03c73887e413f5429716a195e9328d190abd83869f8af67491bdc162d06de6f0",
+    "final_diagnostic_fs_parity.csv": "231174ea5f3194f32e5ea56abd398a4eb5e88f02e9aa3b21d14c89c72363c288",
+    "final_diagnostic_fact_locations.csv": "d1045ab899e96881a6a33f76a1130bedd5aed9aeb680a638ab4b6306b8af2be8",
+    "final_diagnostic_classification_prompt.txt": "f155bff73ffaea680cb44e9e59b1cbf5a952338307111efba89c9a77a9e60d48",
+    "final_diagnostic_semantic_prompt.txt": "dd6ae9c74caaa8aa44f7a0b35ce1dae12fdc5f8303a855f3da8b18f3c5ccee12",
+    "final_diagnostic_classification_schema.json": "c3bd0502f8143c6f0f5899d073e79a04912bed7e719abdb153598114b30b5350",
+    "final_diagnostic_semantic_schema.json": "c43e5f297deab9c1759844fa86e0f05ad1e3076fd4f0457a633879438a2fb55b",
+    "final_diagnostic_vocabularies_frozen.json": "d26774678d8dc93dfd6628d8a437857f5ddc86624b38774e698b6f5bce235aed"
+  }
+}

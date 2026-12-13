@@ -1,0 +1,25 @@
+// Reconstruction of OpenClinica 3 CRF designs in the independent form language (thesis Chapter 3,
+// schema OpenClinicaToForms). Depends on the OpenClinica source model and the form language only;
+// never on REDCap or Mauro.
+description = 'OpenClinica 3 CRF template to independent form language reconstruction'
+
+dependencies {
+    api project(':openclinica-source')
+    api project(':reconstruction-core')
+    testImplementation testFixtures(project(':openclinica-source'))
+}
+
+// Reconstructs an OpenClinica 3 CRF template without Mauro and writes the reports:
+//   gradlew :openclinica-to-formlang:reconstruct -Pinput=<crf-template.xls> -Poutput=<directory>
+// Relative paths are resolved against 01_form_representation_and_transformation/.
+tasks.register('reconstruct', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'uk.ac.ox.formrepo.openclinica.reconstruct.OcReconstructCli'
+    workingDir = rootDir
+    argumentProviders.add({
+        if (!project.hasProperty('input') || !project.hasProperty('output')) {
+            throw new GradleException('Supply -Pinput=<crf-template.xls> and -Poutput=<directory>')
+        }
+        [project.property('input'), project.property('output')]
+    } as CommandLineArgumentProvider)
+}

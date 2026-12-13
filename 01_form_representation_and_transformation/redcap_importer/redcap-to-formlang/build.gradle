@@ -1,0 +1,37 @@
+// Reconstruction of REDCap designs in the independent form language (thesis Chapter 3).
+// Depends on the REDCap source model and the form language only; never on Mauro.
+description = 'REDCap data dictionary to independent form language reconstruction'
+
+dependencies {
+    api project(':redcap-source')
+    api project(':reconstruction-core')
+    api project(':formlang')
+}
+
+// No study data dictionary is distributed. Point the optional integration tests at one with -Predcap.dictionary=<path> or REDCAP_DICTIONARY=<path>.
+tasks.withType(Test).configureEach {
+    def dict = project.findProperty('redcap.dictionary') ?: System.getenv('REDCAP_DICTIONARY')
+    if (dict) {
+        systemProperty 'redcap.dictionary', dict
+    }
+    systemProperty 'reconstruction.reportDir', layout.buildDirectory.dir('reports/reconstruction').get().asFile.absolutePath
+}
+
+// Reconstructs a REDCap data dictionary without Mauro and writes the reports:
+//   gradlew :redcap-to-formlang:reconstruct -Pinput=<data-dictionary.csv> -Poutput=<directory>
+// Relative paths are resolved against 01_form_representation_and_transformation/.
+tasks.register('reconstruct', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'uk.ac.ox.formrepo.redcap.reconstruct.ReconstructCli'
+    workingDir = rootDir
+    argumentProviders.add({
+        if (!project.hasProperty('input') || !project.hasProperty('output')) {
+            throw new GradleException('Supply -Pinput=<data-dictionary.csv> and -Poutput=<directory>')
+        }
+        [project.property('input'), project.property('output')] +
+                (project.hasProperty('projectId') ? [project.property('projectId')] : [])
+    } as CommandLineArgumentProvider)
+}
+
+// The synthetic example is also the test fixture; one copy serves both.
+sourceSets.test.resources.srcDir rootProject.file('redcap_importer/examples')

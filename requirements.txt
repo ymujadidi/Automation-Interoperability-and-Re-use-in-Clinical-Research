@@ -1,0 +1,11 @@
+# Runtime dependencies of the Python package, as listed in pyproject.toml.
+# The recommended installation is: pip install -e .
+# Data acquisition (directory 00): pip install -e ".[acquisition]"
+# Tests:                           pip install -e ".[dev]"
+
+pydantic>=2.9
+pydantic-settings>=2.5
+pyyaml>=6.0
+openpyxl>=3.1
+xlrd>=2.0
+lxml>=5.0

@@ -1,0 +1,83 @@
+# Adapt/validate with the existing package before use. Not a runnable approval.
+# This is a new retrospective mode, not new_challenge or the original Stage D cohort.
+dataset_mode: legacy_reviewed_reanalysis
+experiment_id: ch5_llm_retrospective_reviewed_v1
+amendment_version: 1.0.0
+historical_protocol_preserved: true
+reference_model_path: OVG_CRF_Reference_Model_v1_7_RC1_final_YM.xlsx
+reference_model_sha256: a9bab24bb305c127e33a1a2fb02639dcc3c3a5cdb26f4bfb091a92af15b45ddd
+reference_model_version: 1.7-RC1
+reference_model_released: false
+reference_strategy: two_existing_reviewers_separate
+new_human_review_required: false
+new_human_adjudication_performed: false
+allow_ai_to_override_human_reference: false
+wording_relative_reference_available: false
+reference_scope: historical_full_review_packet
+reference_analysis_root: null
+selection_manifest_path: null
+original_partition_manifest_path: null
+original_adjudicated_reference_path: null
+authorised_source_roots: []
+source_selection:
+  n_pairs_target: 50
+  redcap_pairs: 25
+  openclinica3_pairs: 25
+  seed: ch5-retrospective-20260909-v1
+  automatic_replacement: false
+  exclude_examples: true
+  native_joins_required: true
+  evidence_compatibility_required: true
+secondary_classification:
+  prespecified: true
+  requested: true
+  priority: 2
+  do_not_block_primary: true
+  n_occurrences_target: 50
+  candidate_information_allowed: false
+conditions: [W, F, S]
+d7_enabled: false
+d4q_trigger_state: incompatible
+n_repetitions: 1
+primary_repetition: 0
+schedule_seed: 20260909
+concurrency: 1
+models:
+  - provider: ollama
+    requested_id: qwen3.6:27b
+    endpoint: http://127.0.0.1:11434
+    verified: false
+  - provider: openai
+    requested_id: gpt-5.4-2026-03-05
+    endpoint: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    verified: false
+metrics:
+  score_reviewers_separately: true
+  agreement_subset_is_secondary: true
+  derive_each_reviewer_separately: true
+  evidence_entailment_accuracy: unavailable
+  wording_relative_correctness: unavailable
+  inference_population_filter_by_reviewer_agreement: false
+uncertainty:
+  reporting_mode: descriptive
+  bootstrap_enabled: false
+execution_permissions:
+  live_execution: false
+  hosted_metadata_approved: false
+  model_downloads_approved: false
+budget:
+  core_logical_requests_per_provider: 150
+  optional_classification_requests_per_provider: 150
+  actual_network_attempt_limit_per_provider: null
+  hosted_cost_usd_limit: null
+  pricing_source: null
+  pricing_accessed: null
+  approved: false
+required_before_execution:
+  - authorised_source_roots_and_native_join_map
+  - compatible_input_evidence_for_frozen_cohort
+  - model_synthetic_verification
+  - completed_approval_and_budget
+  - exact_code_snapshot
+  - existing_deriver_executed_on_each_reviewer_stream

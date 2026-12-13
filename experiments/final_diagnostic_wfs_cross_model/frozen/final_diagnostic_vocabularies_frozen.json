@@ -1,0 +1,374 @@
+{
+  "source": {
+    "workbook": "OVG_CRF_Reference_Model_v1_7_RC1_final_YM.xlsx",
+    "sheet": "Classification_Vocab"
+  },
+  "roles": [
+    {
+      "value": "study_administration",
+      "definition": "Repository/registration and data-management activity, not a clinical workflow stage.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "screening",
+      "definition": "Pre-enrolment eligibility, consent and baseline-eligibility assessment.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "baseline",
+      "definition": "Pre-vaccination baseline characterisation after eligibility is confirmed.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "vaccination",
+      "definition": "Vaccine/IMP administration event and its immediate documentation.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "immediate_observation",
+      "definition": "Short fixed post-dose observation window (e.g. 30 minutes on site).",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "reactogenicity_follow_up",
+      "definition": "Solicited reactogenicity collection over the defined post-dose diary window.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "unsolicited_ae",
+      "definition": "Unsolicited adverse-event reporting during general follow-up.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "sae_medically_attended",
+      "definition": "Serious / medically-attended / AESI reporting.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "immunogenicity_visit",
+      "definition": "Sample collection or assessment for immunogenicity endpoints.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "concomitant_medication",
+      "definition": "Concomitant medication / procedure capture across the study.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "final_status",
+      "definition": "End-of-study, completion, discontinuation or withdrawal status.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    },
+    {
+      "value": "challenge_exposure",
+      "definition": "Controlled human infection challenge agent administration / exposure (CHIM only).",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign from how the occurrence is used, not from wording alone."
+    }
+  ],
+  "domains": [
+    {
+      "value": "DM",
+      "definition": "Demographics",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "IE",
+      "definition": "Inclusion/Exclusion criteria",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "DS",
+      "definition": "Disposition",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "AE",
+      "definition": "Adverse Events",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "SA",
+      "definition": "Clinical events / non-AE symptoms",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "CE",
+      "definition": "Clinical Events (solicited reactogenicity)",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "FACE",
+      "definition": "Findings About Clinical Events",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "FA",
+      "definition": "Findings About",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "VS",
+      "definition": "Vital Signs",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "LB",
+      "definition": "Laboratory",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "IS",
+      "definition": "Immunogenicity Specimen",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "MB",
+      "definition": "Microbiology",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "MH",
+      "definition": "Medical History",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "CM",
+      "definition": "Concomitant Medications",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "EC",
+      "definition": "Exposure as Collected",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "EX",
+      "definition": "Exposure",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "PR",
+      "definition": "Procedures",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "PE",
+      "definition": "Physical Examination",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "RP",
+      "definition": "Reproductive System Findings",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "QS",
+      "definition": "Questionnaires",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "DV",
+      "definition": "Protocol Deviations",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "SV",
+      "definition": "Subject Visits",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "CO",
+      "definition": "Comments",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    },
+    {
+      "value": "RE",
+      "definition": "Respiratory Findings",
+      "unit_of_assignment": "CRF component occurrence; optional secondary domain where justified",
+      "role_in_semantic_linking": "retrieval/alignment feature; may support downstream standards mapping",
+      "adjudication_note": "Assign primary domain; use domain_secondary only where a genuine dual alignment is present."
+    }
+  ],
+  "intents": [
+    {
+      "value": "demographics",
+      "definition": "Describe who the participant is (identity-level characteristics).",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "administrative",
+      "definition": "Operational/record-keeping purpose rather than a clinical observation.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "eligibility",
+      "definition": "Establish whether the participant may enter or remain in the study.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "medical_history",
+      "definition": "Capture pre-existing conditions and baseline health.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "safety_monitoring",
+      "definition": "Monitor general (incl. unsolicited) safety and clinical significance.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "reactogenicity",
+      "definition": "Capture solicited expected post-vaccination reactions.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "immunogenicity",
+      "definition": "Capture immune response / sampling for immune endpoints.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "exposure_risk",
+      "definition": "Characterise exposure, infection risk or challenge exposure.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "pregnancy_reproductive",
+      "definition": "Pregnancy status, reproductive risk and follow-up.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "protocol_deviation",
+      "definition": "Record deviations from the protocol.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "withdrawal_retention",
+      "definition": "Record discontinuation, withdrawal or retention status.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "quality_of_life",
+      "definition": "Patient-reported outcomes / QoL / rating instruments.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    },
+    {
+      "value": "vaccine_adherence",
+      "definition": "Dosing adherence, completeness and schedule compliance.",
+      "unit_of_assignment": "CRF component occurrence in study/form context",
+      "role_in_semantic_linking": "retrieval/context feature only; not a correspondence condition",
+      "adjudication_note": "Assign the immediate collection purpose of the occurrence."
+    }
+  ],
+  "local_semantic_relations": [
+    {
+      "value": "conformsTo",
+      "assignment": "human_review_only"
+    },
+    {
+      "value": "refines",
+      "assignment": "human_review_only"
+    },
+    {
+      "value": "closeMatch",
+      "assignment": "human_review_only"
+    },
+    {
+      "value": "doesNotMatch",
+      "assignment": "human_review_only"
+    }
+  ],
+  "note": "OVG reference items and OVG item labels are excluded from this diagnostic."
+}

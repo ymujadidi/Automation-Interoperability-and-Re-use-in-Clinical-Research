@@ -1,0 +1,54 @@
+# Example settings for the OVG CRF Mapper.
+#
+# Load with OVG_SETTINGS_FILE=config/settings.yaml, or Settings.from_yaml(path).
+# Environment variables override file values: OVG_RANDOM_SEED=7,
+# OVG_GENERATIVE_MODEL__ENABLED=true (double underscore separates nested keys).
+#
+# Every value here participates in the config hash recorded in audit provenance, so a
+# changed setting is visible in the run manifest rather than silently applied.
+
+reference_model:
+  # The reference model workbook is an external input and is NOT distributed with this
+  # repository. Point this at the authorised workbook, or at a synthetic stand-in written
+  # by `python scripts/make_synthetic_workbook.py`. See DATA_AVAILABILITY.md.
+  workbook_path: OVG_CRF_Reference_Model_v1_7_RC1_final_YM.xlsx
+  # Set to true to refuse a workbook that does not record a freeze date.
+  require_frozen: false
+  # Set to pin a specific workbook. Loading a different checksum then fails.
+  expected_checksum: null
+
+semantic:
+  # The D4 state that makes D4q applicable. Named here rather than hard-coded so the
+  # dependency on a workbook value stays visible, and checked against Dimensions at load.
+  d4q_trigger_state: incompatible
+  # Identifies the policy used to derive the flags on which a relation depends.
+  correspondence_flag_policy_version: DL-001-deferred
+
+governance:
+  # Statuses named here are validated against the workbook's Link_Statuses sheet.
+  automated_default_status: suggested
+  review_required_status: needs_review
+  # Automation can never persist an assertion at these statuses.
+  human_only_statuses: [curated, approved]
+  # These require reviewer identity and a review timestamp.
+  reviewed_statuses: [curated, approved, rejected]
+
+classification:
+  # Default settings of the principal pipeline. The staged evaluation in Chapter 5 uses its
+  # own settings, which are given in docs/CONTEXT_FIRST_METHOD.md.
+  rule_accept_threshold: 0.55
+  rule_weight: 0.70
+  model_weight: 0.30
+
+generative_model:
+  # No generative model runs unless this is turned on deliberately.
+  enabled: false
+  # Remote providers stay off; the pipeline must be deployable fully offline.
+  allow_remote: false
+  provider: null
+  model_name: null
+  prompt_version: null
+
+# Deterministic seed for sampling, training, and evaluation.
+random_seed: 20260820
+work_dir: null

@@ -1,0 +1,76 @@
+// The Mauro Data Mapper plugin: native DataModel importers for REDCap and OpenClinica 3 form designs, with their
+// profiles. A thin adapter: all transformation logic lives in the plain-Java modules it bundles.
+// Build the installable jar with :mauro-plugin:shadowJar; copy it into Mauro's /opt/init/micronaut.
+plugins {
+    id 'groovy'
+    id 'io.micronaut.library' version '4.6.1'
+    id 'com.gradleup.shadow' version '9.2.2'
+}
+
+description = 'Mauro Data Mapper plugin: REDCap and OpenClinica 3 form-design importers'
+
+dependencies {
+    implementation project(':redcap-to-mauro')
+    implementation project(':openclinica-to-mauro')
+    // Routes Apache POI's logging (Log4j API) to Mauro's SLF4J logging; SLF4J itself comes from Mauro.
+    runtimeOnly('org.apache.logging.log4j:log4j-to-slf4j:2.24.3') { exclude group: 'org.slf4j' }
+
+    compileOnly 'io.micronaut.groovy:micronaut-runtime-groovy'
+    compileOnly 'io.micronaut:micronaut-jackson-databind'
+    compileOnly 'io.micronaut:micronaut-http'
+    compileOnly 'io.micronaut.security:micronaut-security-annotations'
+    compileOnly 'io.micronaut.security:micronaut-security'
+    compileOnly 'io.micronaut:micronaut-inject-groovy'
+    compileOnly 'io.micronaut.data:micronaut-data-processor'
+    compileOnly 'io.micronaut.data:micronaut-data-jdbc'
+    compileOnly 'com.fasterxml.uuid:java-uuid-generator:5.1.0'
+    compileOnly 'org.maurodata:mauro-domain:0.0.3-beta'
+    compileOnly 'org.maurodata:mauro-persistence:0.0.3-beta'
+    // AccessControlService: who may read, change or replace registered content.
+    compileOnly 'org.maurodata:mauro-api:0.0.3-beta'
+}
+
+micronaut {
+    version = '4.7.3'
+    processing {
+        incremental(false)
+        annotations('uk.ac.ox.formrepo.*')
+    }
+}
+
+// The jar bundles this project's own modules and Apache POI (with its dependencies) for reading
+// OpenClinica .xls templates; Mauro, Micronaut and Groovy come from Mauro. Mauro 0.0.3-beta has no
+// POI, and its own commons-codec may differ: the bundled libraries are relocated so they cannot clash.
+shadowJar {
+    archiveClassifier.set('')
+    archiveBaseName.set('form-design-importers-mauro-plugin')
+    dependencies {
+        include(project(':redcap-to-mauro'))
+        include(project(':redcap-to-formlang'))
+        include(project(':redcap-source'))
+        include(project(':formlang-to-mauro'))
+        include(project(':repository'))
+        include(project(':reconstruction-core'))
+        include(project(':formlang'))
+        include(project(':openclinica-to-mauro'))
+        include(project(':openclinica-to-formlang'))
+        include(project(':openclinica-source'))
+        include(dependency('org.apache.poi:poi'))
+        include(dependency('commons-codec:commons-codec'))
+        include(dependency('org.apache.commons:commons-collections4'))
+        include(dependency('org.apache.commons:commons-math3'))
+        include(dependency('commons-io:commons-io'))
+        include(dependency('com.zaxxer:SparseBitSet'))
+        include(dependency('org.apache.logging.log4j:log4j-api'))
+        include(dependency('org.apache.logging.log4j:log4j-to-slf4j'))
+    }
+    relocate 'org.apache.poi', 'uk.ac.ox.formrepo.shaded.poi'
+    relocate 'org.apache.commons', 'uk.ac.ox.formrepo.shaded.commons'
+    relocate 'com.zaxxer.sparsebits', 'uk.ac.ox.formrepo.shaded.sparsebits'
+    relocate 'org.apache.logging.log4j', 'uk.ac.ox.formrepo.shaded.log4j'
+    relocate 'org.apache.logging.slf4j', 'uk.ac.ox.formrepo.shaded.log4j.slf4j'
+    // Service files are renamed with the classes they name, so the relocated Log4j API finds its provider.
+    mergeServiceFiles()
+    exclude 'META-INF/versions/*/module-info.class', 'module-info.class', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}
+jar { archiveClassifier.set('thin') }

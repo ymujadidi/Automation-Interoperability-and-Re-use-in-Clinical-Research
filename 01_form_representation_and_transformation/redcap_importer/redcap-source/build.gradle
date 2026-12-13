@@ -1,0 +1,3 @@
+// REDCap source model and data-dictionary parsing. Depends on neither the form language nor Mauro:
+// it represents the REDCap design exactly as exported, so that nothing is lost before translation.
+description = 'REDCap source model and data dictionary parser'

@@ -1,0 +1,14 @@
+// One Gradle build for the two importers and the modules they share.
+rootProject.name = 'form-design-importers'
+
+def modules = [
+    importer_shared     : ['formlang', 'reconstruction-core', 'formlang-to-mauro', 'repository', 'mauro-plugin'],
+    redcap_importer     : ['redcap-source', 'redcap-to-formlang', 'redcap-to-mauro'],
+    openclinica_importer: ['openclinica-source', 'openclinica-to-formlang', 'openclinica-to-mauro']
+]
+modules.each { directory, names ->
+    names.each { name ->
+        include name
+        project(":${name}").projectDir = file("${directory}/${name}")
+    }
+}

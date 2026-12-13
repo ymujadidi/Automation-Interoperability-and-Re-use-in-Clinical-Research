@@ -1,0 +1,6 @@
+Variable / Field Name,Form Name,Section Header,Field Type,Field Label,"Choices, Calculations, OR Slider Labels",Field Note,Text Validation Type OR Show Slider Number,Text Validation Min,Text Validation Max,Identifier?,Branching Logic (Show field only if...),Required Field?,Custom Alignment,Question Number (surveys only),Matrix Group Name,Matrix Ranking?,Field Annotation
+study_id,demo,,text,Participant study ID,,,,,,,,,,,,
+icf_header,demo,Consent,descriptive,Informed Consent header,,,,,,,,,,,,
+had_fever,diary,,radio,Pyrexia > 37.5C ?,"1, Yes | 0, No",,,,,,,,,,,
+lab_file,labs,,file,Upload lab report,,,,,,,,,,,,
+dyn_field,reports,,sql,Dynamic lookup,,,,,,,,,,,,

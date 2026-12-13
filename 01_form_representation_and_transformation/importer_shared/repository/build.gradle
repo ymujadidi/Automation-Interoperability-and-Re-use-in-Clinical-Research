@@ -1,0 +1,9 @@
+// Repository registration (thesis Chapter 4), platform-neutral: persistent design identity, the
+// new / unchanged / changed / invalid decision for a repeat import (U15), and the import plan.
+// No Mauro classes: the plugin adapts the plan.
+description = 'Repository registration: design identity, repeat-import decisions and import plans'
+
+dependencies {
+    api project(':reconstruction-core')
+    api project(':formlang-to-mauro')
+}

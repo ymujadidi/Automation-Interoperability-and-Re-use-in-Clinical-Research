@@ -1,0 +1,14 @@
+{
+  "profileApplicableForDomains": ["Folder", "VersionedFolder"],
+  "canBeEditedAfterFinalisation": false,
+  "sections": [
+    {
+      "label": "Collection",
+      "description": "Thesis Chapter 4: a collection is either a study (forms as used in a study) or a standard (reference items). It has exactly one authority, the organisation responsible for it.",
+      "fields": [
+        {"fieldName": "Collection type", "metadataPropertyName": "collectionType", "description": "'study' or 'standard'. The REDCap importer registers forms only in a study.", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "Enumeration", "allowedValues": ["study", "standard"]},
+        {"fieldName": "Authority", "metadataPropertyName": "authority", "description": "The organisation responsible for the collection and the designs registered in it.", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String"}
+      ]
+    }
+  ]
+}

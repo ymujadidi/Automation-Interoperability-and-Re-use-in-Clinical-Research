@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ovg-crf-mapper"
+version = "0.1.0"
+description = "Map REDCap data dictionary fields to the OVG Vaccine CRF Abstract Standard"
+readme = "README.md"
+# Declared for publication. This earlier implementation carried no licence field while it
+# was internal. The code is the author's and is published under the licence at the root of
+# the repository; its reference artefact is a separate Oxford Vaccine Group artefact with
+# its own unresolved terms, and is not distributed. See ../../LICENSE and README.md.
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.23,<5",
+    "numpy>=1.26,<3",
+    "openpyxl>=3.1,<4",
+    "pandas>=2.2,<3",
+    "pydantic>=2.0,<3",
+    "pyyaml>=6.0,<7",
+    "sentence-transformers>=3.0,<4",
+    "typer>=0.12,<1",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+]
+openai = [
+    "openai>=1.40,<2",
+    "httpx>=0.27,<1",
+]
+
+[project.scripts]
+ovg-crf = "ovg_crf_mapper.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ovg_crf_mapper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.hatch.envs.default]
+dependencies = [
+    "pytest>=8.0,<9",
+]
+
+[tool.hatch.envs.default.scripts]
+test = "pytest {args:tests}"

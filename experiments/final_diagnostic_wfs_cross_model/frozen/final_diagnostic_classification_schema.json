@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "role": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "role",
+    "domain",
+    "intent"
+  ]
+}

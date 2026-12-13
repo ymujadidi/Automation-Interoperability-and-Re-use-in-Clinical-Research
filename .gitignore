@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Gradle
+.gradle/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Credentials
+.env
+.env.*
+!*.env.example
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.y*ml
+
+# Reference models and study forms
+*.xls
+*.xlsx
+*.jsonld
+/instrument.csv
+
+# Reviews, reference classifications and other prepared inputs
+data/
+**/restricted/
+**/originals/
+**/source_copies/
+/experiments/final_diagnostic_wfs_cross_model/frozen/*_inputs.jsonl
+/experiments/final_diagnostic_wfs_cross_model/frozen/*_gold_frozen.csv
+
+# Files written by the pipeline and the experiments
+/.ovg-*/
+/.benchmark/
+/docs/experiments/
+/docs/overnight/
+**/runs/
+/experiments/ch5_llm_semantics/work/
+/experiments/wfs_125_execution_recovery_v1/extracted/
+/experiments/*/*.csv
+/experiments/*/*.jsonl
+/experiments/*/*_report.md
+/experiments/*/*_summary.md
+/experiments/*/*_inventory.md
+/experiments/*/scientific_status.md
+/experiments/*/run_manifest.json
+/experiments/*/execution_source_manifest.json
+/experiments/*/pilot_timings.json
+/experiments/*/synthetic_verification_ok.json
+/experiments/corrected_model_visible_projection_v2/model_visible/
+/experiments/corrected_model_visible_projection_v2/checks/
+/experiments/corrected_model_visible_projection_v2/review/
+/experiments/final_diagnostic_wfs_cross_model/analysis/
+/experiments/final_diagnostic_wfs_cross_model/execution_manifest.json
+/06_operational_evaluation_and_reuse/output/

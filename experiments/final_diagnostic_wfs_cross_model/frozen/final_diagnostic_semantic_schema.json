@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "relation": {
+      "type": "string",
+      "enum": [
+        "conformsTo",
+        "refines",
+        "closeMatch",
+        "doesNotMatch"
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "symmetric",
+        "A_to_B",
+        "B_to_A",
+        "none"
+      ]
+    }
+  },
+  "required": [
+    "relation",
+    "direction"
+  ]
+}

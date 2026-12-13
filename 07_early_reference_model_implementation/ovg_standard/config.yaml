@@ -1,0 +1,26 @@
+standard_dir: ./standard
+provider: local
+temperature: 0
+top_k_candidates: 6
+embedding_model: all-MiniLM-L6-v2
+embedding_cache_dir: ./data/cache/embeddings
+llm_cache_dir: ./data/cache/llm
+pii_guard: true
+disable_thinking: true
+concurrency: 4
+log_level: INFO
+llm_timeout_seconds: 3600
+llm_max_retries: 2
+
+providers:
+  local:
+    base_url: http://localhost:11434/v1
+    api_key: ollama
+    model_id: qwen3:8b
+    num_ctx: 8192
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    model_id: gpt-4o-mini
+  mock:
+    model_id: mock-v1

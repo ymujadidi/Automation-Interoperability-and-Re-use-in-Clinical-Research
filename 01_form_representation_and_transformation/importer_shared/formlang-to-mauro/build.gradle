@@ -1,0 +1,8 @@
+// Form language → Mauro target model. Produces a plain description of the Mauro objects
+// (DataModel, DataClass, DataElement, DataType, metadata, rules, annotations) to be created, so the
+// mapping can be tested without a Mauro instance. Depends on the form language only: no REDCap, no Mauro.
+description = 'Form-language to Mauro target-model transformation'
+
+dependencies {
+    api project(':formlang')
+}

@@ -1,0 +1,81 @@
+# Supplementary Ch5 LLM semantic-assessment experiment.
+# Unknown required values stay as UNSET placeholders and block live freeze.
+
+dataset_mode: new_challenge
+experiment_id: ch5_llm_semantics_new_challenge_v1
+
+reference_model_path: OVG_CRF_Reference_Model_v1_7_RC1_final_YM.xlsx
+authorised_source_roots: []
+restricted_boundary_roots:
+  - experiments/ch5_llm_semantics/restricted
+work_dir: experiments/ch5_llm_semantics/work
+
+# Placeholders: a live freeze of a real evaluation requires these to be filled from
+# authorised local artefacts, not guessed.
+pair_manifest_path: null
+reference_version: UNSET
+framework_version: UNSET
+form_representation_version: UNSET
+comparison_framework_version: UNSET
+software_version: UNSET
+
+d4q_trigger_state: incompatible
+d7_enabled: false
+primary_repetition: 0
+n_repetitions: 1
+schedule_seed: 20260909
+concurrency: 1
+
+models:
+  - provider: mock
+    requested_id: mock
+    display_name: mock
+    local: true
+    verified: true
+  - provider: ollama
+    requested_id: qwen3.6:27b
+    display_name: local-qwen3.6-27b
+    endpoint: http://127.0.0.1:11434
+    local: true
+    disable_thinking: true
+    temperature: 0
+    max_output_tokens: 800
+    context_length: 8192
+    verified: false
+  - provider: openai
+    requested_id: gpt-5.4-2026-03-05
+    display_name: openai-gpt-5.4-dated
+    endpoint: https://api.openai.com/v1
+    local: false
+    api_key_env: OPENAI_API_KEY
+    reasoning_effort: low
+    max_output_tokens: 800
+    verified: false
+
+budget:
+  hosted_request_limit: null
+  hosted_cost_usd_limit: null
+  pricing_source: null
+  pricing_accessed: null
+  assume_cached_input_discount: false
+  local_cost_model: unavailable_unless_measured
+
+permissions:
+  live_execution: false
+  hosted_openai_approved: false
+  ollama_remote_endpoint_approved: false
+  send_research_metadata_to_hosted_model: false
+  budget_approved: false
+
+uncertainty:
+  reporting_mode: descriptive
+  bootstrap_enabled: false
+  bootstrap_resamples: 5000
+  bootstrap_seed: 20260909
+  grouping: lineage
+  grouping_approved: false
+
+placeholders:
+  - new_challenge_pair_set_not_selected
+  - human_reference_not_adjudicated
+  - provider_verification_on_synthetic_material_pending

@@ -1,0 +1,106 @@
+{
+  "pyrexia_conformsTo": {
+    "source_field": {
+      "label": "Pyrexia > 37.5degC ?",
+      "variable": "c5_am_pyrexia",
+      "form": "diary",
+      "section": null,
+      "choices": "1, Yes | 0, No",
+      "branching_logic": null,
+      "validation": null
+    },
+    "candidate_standard_items": [
+      {
+        "standard_id": "OVG-RCT-005",
+        "rank": 1
+      }
+    ],
+    "suggested_link_type": "conformsTo",
+    "link_status": "suggested",
+    "classification": {
+      "role": "reactogenicity_follow_up",
+      "domain": "CE",
+      "domain_secondary": "VS",
+      "intent": "reactogenicity"
+    },
+    "rationale": "Occurrence flag with an embedded 37.5C threshold; conforms to fever_occurrence because the threshold is stated in the label.",
+    "value_set_mapping": {
+      "value_set_id": "OVG-VS-YESNO",
+      "not_derivable": false,
+      "mapping": [
+        {
+          "source_value": "1",
+          "standard_value": "Yes"
+        },
+        {
+          "source_value": "0",
+          "standard_value": "No"
+        }
+      ]
+    },
+    "conversion": {
+      "transform_rule_id": "TR-001",
+      "formula": "1->Yes; 0->No",
+      "conditions": "Record 37.5C as the applicable threshold (TR-005).",
+      "no_safe_conversion": false
+    },
+    "missing_information": [
+      "measurement route"
+    ],
+    "confidence": "high",
+    "recommended_action": "accept",
+    "disambiguation_checks": {
+      "is_instruction_text": false,
+      "is_cold_chain_not_body_temperature": false,
+      "is_eligibility_text_not_measurement": false,
+      "is_subjective_not_measured": false,
+      "is_family_member_not_participant": false
+    }
+  },
+  "coldchain_doesNotMatch": {
+    "source_field": {
+      "label": "Were there any temperature excursions during transit?",
+      "variable": "vaccprep_excursion",
+      "form": "d28_vaccine_preparation",
+      "section": null,
+      "choices": "Yes | No",
+      "branching_logic": null,
+      "validation": null
+    },
+    "candidate_standard_items": [
+      {
+        "standard_id": "OVG-RCT-002",
+        "rank": 1
+      }
+    ],
+    "suggested_link_type": "doesNotMatch",
+    "link_status": "suggested",
+    "classification": {
+      "role": "study_administration",
+      "domain": "CO",
+      "domain_secondary": null,
+      "intent": "administrative"
+    },
+    "rationale": "Cold-chain storage temperature during transit, not participant body temperature; different concept.",
+    "value_set_mapping": {
+      "value_set_id": null,
+      "not_derivable": true
+    },
+    "conversion": {
+      "transform_rule_id": null,
+      "formula": null,
+      "conditions": null,
+      "no_safe_conversion": true
+    },
+    "missing_information": [],
+    "confidence": "high",
+    "recommended_action": "reject",
+    "disambiguation_checks": {
+      "is_instruction_text": false,
+      "is_cold_chain_not_body_temperature": true,
+      "is_eligibility_text_not_measurement": false,
+      "is_subjective_not_measured": false,
+      "is_family_member_not_participant": false
+    }
+  }
+}

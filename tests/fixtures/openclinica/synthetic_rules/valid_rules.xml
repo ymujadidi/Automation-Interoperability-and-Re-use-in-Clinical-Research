@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC FIXTURE. Not a real study export. See README.md in this directory. -->
+<RuleImport>
+  <RuleAssignment>
+    <Target Context="OC_RULES_V1">SE_DIAG.F_DIAG.IG_OBS.I_PYREXIA_TEMP</Target>
+    <RunOnStatus Status="available"/>
+    <RuleRef OID="SYNTH_RULE_PYREXIA_TEMP">
+      <DiscrepancyNoteAction IfExpressionEvaluates="false">
+        <Run AdministrativeDataEntry="true" InitialDataEntry="true"/>
+        <Message>Temperature may only be entered when pyrexia is answered Yes.</Message>
+      </DiscrepancyNoteAction>
+    </RuleRef>
+  </RuleAssignment>
+
+  <RuleAssignment>
+    <Target Context="OC_RULES_V1">SE_DIAG.F_DIAG.IG_OBS.I_EXAM_SKIN_DETAILS</Target>
+    <RuleRef OID="SYNTH_RULE_SKIN_DETAILS">
+      <ShowAction IfExpressionEvaluates="true">
+        <Run AdministrativeDataEntry="true" InitialDataEntry="true"/>
+      </ShowAction>
+    </RuleRef>
+  </RuleAssignment>
+
+  <!-- A group-level target. It names no item, so it must not be attributed to one. -->
+  <RuleAssignment>
+    <Target Context="OC_RULES_V1">SE_DIAG.F_DIAG.IG_TREATMENT</Target>
+    <RuleRef OID="SYNTH_RULE_PYREXIA_TEMP"/>
+  </RuleAssignment>
+
+  <RuleDef OID="SYNTH_RULE_PYREXIA_TEMP" Name="Pyrexia temperature applicability"
+           Description="Synthetic rule for Case B coverage.">
+    <Expression>SE_DIAG.F_DIAG.IG_OBS.I_PYREXIA eq "1"</Expression>
+  </RuleDef>
+
+  <RuleDef OID="SYNTH_RULE_SKIN_DETAILS" Name="Skin examination detail applicability"
+           Description="Synthetic rule for Case B coverage.">
+    <Expression>SE_DIAG.F_DIAG.IG_OBS.I_EXAM_SKIN_NORMAL eq "0"</Expression>
+  </RuleDef>
+</RuleImport>

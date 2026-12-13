@@ -1,0 +1,20 @@
+{
+  "profileApplicableForDomains": ["DataElement"],
+  "canBeEditedAfterFinalisation": false,
+  "sections": [
+    {
+      "label": "Classification (thesis Chapter 5)",
+      "description": "Role, Domain and Intent of this question occurrence in its study and form. Left empty by the importer: assigning them is an interpretive act, and the governed vocabularies are still to be supplied.",
+      "fields": [
+        {"fieldName": "Procedural role", "metadataPropertyName": "role", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String"},
+        {"fieldName": "Role review state", "metadataPropertyName": "roleState", "description": "A review outcome, not a value: vocabulary_gap, insufficient_evidence or ambiguous_between", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "Enumeration", "allowedValues": ["vocabulary_gap", "insufficient_evidence", "ambiguous_between"]},
+        {"fieldName": "Primary standards domain", "metadataPropertyName": "domainPrimary", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String"},
+        {"fieldName": "Secondary standards domain", "metadataPropertyName": "domainSecondary", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String"},
+        {"fieldName": "Domain review state", "metadataPropertyName": "domainState", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "Enumeration", "allowedValues": ["vocabulary_gap", "insufficient_evidence", "ambiguous_between"]},
+        {"fieldName": "Semantic intent", "metadataPropertyName": "intent", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String"},
+        {"fieldName": "Intent review state", "metadataPropertyName": "intentState", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "Enumeration", "allowedValues": ["vocabulary_gap", "insufficient_evidence", "ambiguous_between"]},
+        {"fieldName": "Vocabulary and version", "metadataPropertyName": "vocabulary", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String"}
+      ]
+    }
+  ]
+}

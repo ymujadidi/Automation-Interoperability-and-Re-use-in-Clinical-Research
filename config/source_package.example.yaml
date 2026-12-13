@@ -1,0 +1,19 @@
+# Example source package manifest used by the import CLI.
+# OpenClinica external Rule/RuleAssignment XML is optional.
+
+source_platform: openclinica3
+study_id: EXAMPLE-STUDY
+crf_file: data/source/example_crf.xlsx
+
+# Optional list. Leave empty when rule artefacts were not supplied.
+rule_files: []
+
+# true    = rules are known to exist and should have been supplied
+# false   = the source owner confirms that no external rules are used
+# unknown = no reliable statement is available
+external_rules_expected: unknown
+
+# Optional source-level information
+form_version: null
+source_owner: null
+notes: null

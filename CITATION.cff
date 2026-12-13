@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: Automation, Interoperability, and Re-use in Clinical Research
+message: >-
+  If you refer to this research code, please cite it using the metadata below.
+type: software
+authors:
+  - family-names: Mujadidi
+    given-names: Yama Farooq
+    affiliation: Oxford Vaccine Group, University of Oxford
+abstract: >-
+  The research code, experimental implementations and analytical scripts
+  developed as part of the doctoral research presented in the DPhil dissertation
+  of the same title. An earlier research implementation is also included, retained
+  to document the development of the approach. The work concerns automating
+  semantic linking between clinical research form metadata and a governed
+  reference model. It covers platform-neutral representation of REDCap and
+  OpenClinica 3 metadata, importers for Mauro Data Mapper, reference model development, deterministic retrieval
+  and correspondence derivation, contextual retrieval evaluation, and the use of
+  language models for classification and semantic comparison under controlled
+  evidence conditions. The reference models themselves are external inputs and
+  are not distributed with the repository.
+keywords:
+  - clinical research informatics
+  - case report forms
+  - REDCap
+  - OpenClinica
+  - semantic interoperability
+  - metadata reuse
+  - reference model
+  - large language models
+license: PolyForm-Noncommercial-1.0.0
+repository-code: >-
+  https://github.com/ymujadidi/Automation-Interoperability-and-Re-use-in-Clinical-Research
+version: 1.0.0
+date-released: 2026-12-10

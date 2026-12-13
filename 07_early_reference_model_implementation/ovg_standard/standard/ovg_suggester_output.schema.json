@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/ovg/crf-standard/suggester-output.schema.json",
+  "title": "OVG CRF standard - suggester output",
+  "description": "Contract for one suggestion emitted when registering a source field against the OVG standard. Every suggestion is non-authoritative (link_status=suggested) until curated. Enums are bound to the controlled vocabulary so output is machine-validatable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_field",
+    "candidate_standard_items",
+    "suggested_link_type",
+    "link_status",
+    "classification",
+    "rationale",
+    "value_set_mapping",
+    "conversion",
+    "missing_information",
+    "confidence",
+    "recommended_action",
+    "disambiguation_checks"
+  ],
+  "properties": {
+    "source_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "variable",
+        "form"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "choices": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "branching_logic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "candidate_standard_items": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "standard_id",
+          "rank"
+        ],
+        "properties": {
+          "standard_id": {
+            "type": "string",
+            "pattern": "^OVG-[A-Z]{3}-[0-9]{3}$"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "suggested_link_type": {
+      "enum": [
+        "implements",
+        "conformsTo",
+        "refines",
+        "generalises",
+        "derivedFrom",
+        "canDerive",
+        "closeMatch",
+        "substitutes",
+        "doesNotMatch"
+      ]
+    },
+    "link_status": {
+      "const": "suggested"
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "domain",
+        "domain_secondary",
+        "intent"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "study_administration",
+            "screening",
+            "baseline",
+            "vaccination",
+            "immediate_observation",
+            "reactogenicity_follow_up",
+            "unsolicited_ae",
+            "sae_medically_attended",
+            "immunogenicity_visit",
+            "concomitant_medication",
+            "final_status",
+            "challenge_exposure"
+          ]
+        },
+        "domain": {
+          "enum": [
+            "DM",
+            "IE",
+            "DS",
+            "AE",
+            "SA",
+            "CE",
+            "FACE",
+            "FA",
+            "VS",
+            "LB",
+            "IS",
+            "MB",
+            "MH",
+            "CM",
+            "EC",
+            "EX",
+            "PR",
+            "PE",
+            "RP",
+            "QS",
+            "DV",
+            "SV",
+            "CO",
+            "RE"
+          ]
+        },
+        "domain_secondary": {
+          "oneOf": [
+            {
+              "enum": [
+                "DM",
+                "IE",
+                "DS",
+                "AE",
+                "SA",
+                "CE",
+                "FACE",
+                "FA",
+                "VS",
+                "LB",
+                "IS",
+                "MB",
+                "MH",
+                "CM",
+                "EC",
+                "EX",
+                "PR",
+                "PE",
+                "RP",
+                "QS",
+                "DV",
+                "SV",
+                "CO",
+                "RE"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent": {
+          "enum": [
+            "demographics",
+            "administrative",
+            "eligibility",
+            "medical_history",
+            "safety_monitoring",
+            "reactogenicity",
+            "immunogenicity",
+            "exposure_risk",
+            "pregnancy_reproductive",
+            "protocol_deviation",
+            "withdrawal_retention",
+            "quality_of_life",
+            "vaccine_adherence"
+          ]
+        }
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value_set_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "not_derivable"
+      ],
+      "properties": {
+        "value_set_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^OVG-VS-[A-Z0-9-]+$"
+        },
+        "not_derivable": {
+          "type": "boolean"
+        },
+        "mapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_value",
+              "standard_value"
+            ],
+            "properties": {
+              "source_value": {
+                "type": "string"
+              },
+              "standard_value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "conversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "no_safe_conversion"
+      ],
+      "properties": {
+        "transform_rule_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^TR-[0-9]{3}$"
+        },
+        "formula": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "no_safe_conversion": {
+          "type": "boolean"
+        }
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "recommended_action": {
+      "enum": [
+        "accept",
+        "review",
+        "reject",
+        "request_protocol_evidence"
+      ]
+    },
+    "disambiguation_checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_instruction_text",
+        "is_cold_chain_not_body_temperature",
+        "is_eligibility_text_not_measurement",
+        "is_subjective_not_measured",
+        "is_family_member_not_participant"
+      ],
+      "properties": {
+        "is_instruction_text": {
+          "type": "boolean"
+        },
+        "is_cold_chain_not_body_temperature": {
+          "type": "boolean"
+        },
+        "is_eligibility_text_not_measurement": {
+          "type": "boolean"
+        },
+        "is_subjective_not_measured": {
+          "type": "boolean"
+        },
+        "is_family_member_not_participant": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "If a transformation rule is named, no_safe_conversion must be false.",
+      "if": {
+        "properties": {
+          "conversion": {
+            "properties": {
+              "transform_rule_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "transform_rule_id"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "conversion": {
+            "properties": {
+              "no_safe_conversion": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "doesNotMatch must carry a reject or review action.",
+      "if": {
+        "properties": {
+          "suggested_link_type": {
+            "const": "doesNotMatch"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "recommended_action": {
+            "enum": [
+              "reject",
+              "review"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

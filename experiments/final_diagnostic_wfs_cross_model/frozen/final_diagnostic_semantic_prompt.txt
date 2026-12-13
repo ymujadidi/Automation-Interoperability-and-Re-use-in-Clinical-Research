@@ -1,0 +1,19 @@
+TASK: Assess the semantic relationship between two CRF question occurrences.
+
+You will receive the pair in ONE of three representations:
+W = wording only;
+F = available CRF metadata as flat labelled facts;
+S = exactly the same CRF metadata organised as a platform-independent form/repository structure.
+
+Use exactly one local relation:
+conformsTo = same collection proposition for the intended comparison, with no known relation-defining incompatibility.
+refines = one collection proposition is more specific/narrower than the other; direction matters.
+closeMatch = substantial semantic overlap, but a difference prevents treating them as conforming.
+doesNotMatch = different collection propositions or a relation-defining incompatibility prevents a positive semantic relation.
+
+For refines, direction must be A_to_B or B_to_A.
+For conformsTo, direction = symmetric.
+For closeMatch or doesNotMatch, direction = none.
+
+Return JSON only:
+{"relation":"...","direction":"..."}

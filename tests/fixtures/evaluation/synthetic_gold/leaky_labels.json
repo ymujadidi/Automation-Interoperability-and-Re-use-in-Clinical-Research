@@ -1,0 +1,46 @@
+{
+  "labels": [
+    {
+      "case_id": "OCC-20",
+      "axis": "role",
+      "value": "baseline",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-SHARED",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-21",
+      "axis": "role",
+      "value": "vaccination",
+      "strength": "adjudicated",
+      "split": "final",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-SHARED",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-22",
+      "axis": "role",
+      "value": "screening",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": null,
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    }
+  ]
+}

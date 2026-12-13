@@ -1,0 +1,19 @@
+TASK: Classify one CRF question occurrence.
+
+You will receive ONE of three representations:
+W = question wording only;
+F = available CRF metadata as flat labelled facts;
+S = exactly the same CRF metadata organised as a platform-independent form/repository structure.
+
+Assign:
+1. procedural role;
+2. primary standards-domain alignment;
+3. semantic intent.
+
+Use only the supplied governed vocabularies and definitions.
+Assign from the evidence present in the input. Do not infer unavailable study facts.
+If the evidence does not support a single governed value, use one of:
+vocabulary_gap, insufficient_evidence, ambiguous_between.
+
+Return JSON only:
+{"role":"...","domain":"...","intent":"..."}

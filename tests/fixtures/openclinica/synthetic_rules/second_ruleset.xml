@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC FIXTURE. Not a real study export. See README.md in this directory. -->
+<RuleImport>
+  <RuleAssignment>
+    <Target Context="OC_RULES_V1">SE_DIAG.F_DIAG.IG_OBS.I_EXAM_SKIN_DONE</Target>
+    <RuleRef OID="SYNTH_RULE_SKIN_DONE">
+      <DiscrepancyNoteAction IfExpressionEvaluates="false">
+        <Message>Skin examination may only be recorded when an examination is indicated.</Message>
+      </DiscrepancyNoteAction>
+    </RuleRef>
+  </RuleAssignment>
+
+  <RuleDef OID="SYNTH_RULE_SKIN_DONE" Name="Skin examination applicability"
+           Description="Synthetic rule in a second file, for the multiple-file case.">
+    <Expression>SE_DIAG.F_DIAG.IG_OBS.I_EXAM eq "1"</Expression>
+  </RuleDef>
+</RuleImport>

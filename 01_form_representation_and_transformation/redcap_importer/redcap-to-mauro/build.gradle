@@ -1,0 +1,16 @@
+// REDCap-specific part of the import into Mauro: design identity, the REDCap platform-profile model,
+// provenance, repeat-import decisions and the import plan. No Mauro classes: the plugin adapts the plan.
+description = 'REDCap import planning: identity, provenance, platform profile and repeat-import decisions'
+
+dependencies {
+    api project(':redcap-to-formlang')
+    api project(':repository')
+}
+
+tasks.withType(Test).configureEach {
+    def dict = project.findProperty('redcap.dictionary') ?: System.getenv('REDCAP_DICTIONARY')
+    if (dict) { systemProperty 'redcap.dictionary', dict }
+}
+
+// The synthetic example is also the test fixture; one copy serves both.
+sourceSets.test.resources.srcDir rootProject.file('redcap_importer/examples')

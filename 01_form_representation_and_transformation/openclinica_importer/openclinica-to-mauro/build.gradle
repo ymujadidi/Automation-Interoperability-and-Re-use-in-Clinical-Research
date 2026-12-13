@@ -1,0 +1,9 @@
+// OpenClinica-specific part of the import into Mauro: design identity, the OpenClinica platform-profile
+// model, provenance and repeat-import decisions. No Mauro classes: the plugin adapts the plan.
+description = 'OpenClinica 3 import planning: identity, provenance, platform profile and repeat-import decisions'
+
+dependencies {
+    api project(':openclinica-to-formlang')
+    api project(':repository')
+    testImplementation testFixtures(project(':openclinica-source'))
+}

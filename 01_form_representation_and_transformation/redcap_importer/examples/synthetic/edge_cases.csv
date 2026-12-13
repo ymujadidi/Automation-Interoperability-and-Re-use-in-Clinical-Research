@@ -1,0 +1,19 @@
+"Variable / Field Name","Form Name","Section Header","Field Type","Field Label","Choices, Calculations, OR Slider Labels","Field Note","Text Validation Type OR Show Slider Number","Text Validation Min","Text Validation Max","Identifier?","Branching Logic (Show field only if...)","Required Field?","Custom Alignment","Question Number (surveys only)","Matrix Group Name","Matrix Ranking?","Field Annotation"
+record_id,enrolment,,text,"Participant ID",,,,,,,,,,,,,
+consent_date,enrolment,,text,"Date of consent",,,date_dmy,,today,,,y,,,,,
+sex,enrolment,"<b>Demographics</b>",radio,"Sex","1, Male | 2, Female",,,,,,,y,,,,,
+age,enrolment,,text,"Age (years)",,,integer,18,65,,,y,,,,,
+pregnant,enrolment,,yesno,"Is the participant pregnant?",,,,,,,"[sex] = '2'",y,,,,,
+symptoms,enrolment,"Clinical history",checkbox,"Symptoms (tick all that apply)","1, Fever | 2, Headache, severe | 3, Rash",,,,,,,,,,,,
+symptom_other,enrolment,,text,"Other symptom",,,,,,,"[symptoms(3)] = '1'",y,,,,,"@CHARLIMIT=50 @QA-CHECK"
+bmi,enrolment,,calc,"BMI","[weight]/([height]*[height])",,,,,,,,,,,,
+info_text,enrolment,,descriptive,"<p>Please complete&nbsp;all items.</p>",,,,,,,,,,,,,
+site_code,enrolment,,text,"Site code",,,site_format,,,,,,,,,,"@HIDDEN @IF([sex]='1', @READONLY, '')"
+ae_any,adverse_events,"Adverse events",yesno,"Any adverse event?",,,,,,,,y,,,,,
+ae_severity,adverse_events,,dropdown,"Severity","1, Mild | 2, Moderate | 3, Severe",,,,,,"[ae_any] = '1' and [ae_serious] <> ''",,,,,,
+ae_serious,adverse_events,,radio,"Serious?","1, Mild | 2, Moderate | 3, Severe",,,,,,,,,,,,
+mx_pain,adverse_events,"Pain scores",radio,"Pain at injection site","0, None | 1, Some | 2, Severe",,,,,,,,,,pain_grid,,
+mx_swelling,adverse_events,,radio,"Swelling","0, None | 1, Some | 2, Severe",,,,,,,,,,pain_grid,,
+ae_notes,adverse_events,,notes,"Notes
+(multi-line label)",,,,,,,"datediff([consent_date],'today','d') > 7",,,,,,
+ae_confirm,adverse_events,,checkbox,"I confirm the AE log is complete","1,",,,,,,,,,,,,

@@ -1,0 +1,108 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovg-crf-mapper"
+version = "1.0.0"
+description = "Research code for the DPhil dissertation 'Automation, Interoperability, and Re-use in Clinical Research'"
+readme = "README.md"
+# Not an OSI-approved open-source licence: it permits noncommercial use, and use by
+# charitable, educational, public research, public safety or health, environmental and
+# government institutions, while reserving commercial exploitation. See LICENSE.
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+authors = [{ name = "Yama Farooq Mujadidi" }]
+# Pinned deliberately rather than inherited from the machine default: the reported
+# results were produced on 3.12 and the package is not validated beyond it.
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "pyyaml>=6.0",
+    # The reference model workbook is executable configuration, so reading .xlsx is a
+    # core requirement rather than an optional extra.
+    "openpyxl>=3.1",
+    # Legacy .xls OpenClinica 3 templates, and optional Rule/RuleAssignment XML.
+    "xlrd>=2.0",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+tabular = ["pandas>=2.2"]
+xml = ["lxml>=5.0"]
+# Data acquisition (package 00) reaches a REDCap database over SSH. Optional, because
+# nothing else in the repository needs a database connection.
+acquisition = ["sshtunnel>=0.4", "mysql-connector-python>=9.0", "pandas>=2.2", "openpyxl>=3.1", "beautifulsoup4>=4.12"]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-PyYAML",
+    "types-openpyxl",
+    "lxml-stubs",
+]
+openai = ["openai>=1.40"]
+
+[project.scripts]
+ovg-crf = "ovg_crf_mapper.cli.main:main"
+ch5-llm-semantics = "ch5_llm_semantics.cli:main"
+
+[tool.setuptools.packages.find]
+# Only the principal packages are installed. The earlier implementation under
+# 07_early_reference_model_implementation/ is deliberately not packaged here.
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# The earlier implementation in 07_early_reference_model_implementation/ is a separate
+# distribution with its own pyproject.toml, its own dependencies and a package of the
+# same name. It must never be collected or imported by this suite. Run it from its own
+# directory in its own virtual environment.
+norecursedirs = ["07_early_reference_model_implementation", ".git", "*.egg-info"]
+addopts = "-q --strict-markers"
+markers = ["integration: exercises more than one contract together"]
+# A skipped test is not a passing test.
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py312"
+# The earlier implementation is published as it was written. It is not reformatted or
+# re-linted to this project's rules, because that would alter historical source.
+extend-exclude = ["07_early_reference_model_implementation"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "PT", "SIM", "RUF"]
+ignore = [
+    # Contract field names mirror the reference model.
+    "N815",
+    # Prose in docstrings uses en dashes deliberately ("D1-D7"). Typography, not ambiguity.
+    "RUF002",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/ch5_llm_semantics/*" = ["E501"]
+"tests/unit/test_ch5_llm_semantics.py" = ["E501"]
+"tests/unit/test_ch5_llm_semantics_retrospective.py" = ["E501"]
+"tests/integration/test_ch5_llm_semantics_e2e.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["ovg_crf_mapper"]
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+strict = false
+
+# xlrd ships no type stubs. Used in exactly one module, behind a typed reader.
+[[tool.mypy.overrides]]
+module = "xlrd.*"
+ignore_missing_imports = true

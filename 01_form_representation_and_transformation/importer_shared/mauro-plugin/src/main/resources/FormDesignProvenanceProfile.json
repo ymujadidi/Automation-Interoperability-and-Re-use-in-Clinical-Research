@@ -1,0 +1,34 @@
+{
+  "profileApplicableForDomains": ["DataModel"],
+  "canBeEditedAfterFinalisation": false,
+  "sections": [
+    {
+      "label": "Source",
+      "description": "Where this form design came from. Written by the importer; not to be edited.",
+      "fields": [
+        {"fieldName": "Source platform", "metadataPropertyName": "sourcePlatform", "description": "", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source method", "metadataPropertyName": "sourceMethod", "description": "csv or api (REDCap); xls (OpenClinica CRF template)", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source server", "metadataPropertyName": "sourceServer", "description": "", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source project id", "metadataPropertyName": "sourceProjectId", "description": "REDCap project id (PID); OpenClinica CRFs have none", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source instrument", "metadataPropertyName": "sourceInstrument", "description": "REDCap instrument name or OpenClinica CRF name", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source version", "metadataPropertyName": "sourceVersion", "description": "The source's own version of the design (OpenClinica CRF VERSION); REDCap instruments have none", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source template", "metadataPropertyName": "sourceTemplate", "description": "OpenClinica CRF design template version", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source file", "metadataPropertyName": "sourceFile", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Retrieved at", "metadataPropertyName": "retrievedAt", "description": "", "minMultiplicity": 0, "maxMultiplicity": 1, "dataType": "String", "uneditable": true}
+      ]
+    },
+    {
+      "label": "Fingerprints and transformation",
+      "description": "Identify exactly which source and which rules produced this design.",
+      "fields": [
+        {"fieldName": "Dictionary fingerprint", "metadataPropertyName": "dictionaryFingerprint", "description": "SHA-256 of the uploaded file (REDCap data dictionary or OpenClinica CRF template)", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Source fingerprint", "metadataPropertyName": "sourceFingerprint", "description": "SHA-256 of this design's source rows and columns", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Form fingerprint", "metadataPropertyName": "formFingerprint", "description": "SHA-256 of the canonical form-language representation", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Importer", "metadataPropertyName": "importer", "description": "", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Importer version", "metadataPropertyName": "importerVersion", "description": "", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Transformation version", "metadataPropertyName": "transformationVersion", "description": "", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true},
+        {"fieldName": "Imported at", "metadataPropertyName": "importedAt", "description": "", "minMultiplicity": 1, "maxMultiplicity": 1, "dataType": "String", "uneditable": true}
+      ]
+    }
+  ]
+}

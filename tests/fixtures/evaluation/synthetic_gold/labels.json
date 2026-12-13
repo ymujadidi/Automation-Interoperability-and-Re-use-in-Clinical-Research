@@ -1,0 +1,319 @@
+{
+  "labels": [
+    {
+      "case_id": "OCC-1",
+      "axis": "component_kind",
+      "value": "clinical_collection",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-2",
+      "axis": "component_kind",
+      "value": "interface_control",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-3",
+      "axis": "component_kind",
+      "value": "derived_value",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-1",
+      "axis": "eligibility",
+      "value": "linkable",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-2",
+      "axis": "eligibility",
+      "value": "notApplicable",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-3",
+      "axis": "eligibility",
+      "value": "linkable",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-1",
+      "axis": "role",
+      "value": "baseline",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-2",
+      "axis": "role",
+      "value": "study_administration",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-1",
+      "axis": "domain",
+      "value": "VS",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-1",
+      "axis": "intent",
+      "value": "safety_monitoring",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-1",
+      "axis": "reference_target",
+      "value": "OVG-VS-001",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-2",
+      "axis": "reference_target",
+      "value": null,
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-1",
+      "axis": "coverage",
+      "value": "candidate_found",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-1|OVG-VS-001",
+      "axis": "dimension",
+      "value": "equivalent",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      },
+      "dimension_id": "D1",
+      "target_standard_id": "OVG-VS-001"
+    },
+    {
+      "case_id": "OCC-1|OVG-VS-001",
+      "axis": "dimension",
+      "value": "unknown",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      },
+      "dimension_id": "D2",
+      "target_standard_id": "OVG-VS-001"
+    },
+    {
+      "case_id": "OCC-1|OVG-VS-001",
+      "axis": "relation",
+      "value": "exactMatch",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      },
+      "target_standard_id": "OVG-VS-001"
+    },
+    {
+      "case_id": "OCC-1|OVG-VS-001",
+      "axis": "transformation_rule",
+      "value": "TR-013",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      },
+      "target_standard_id": "OVG-VS-001"
+    },
+    {
+      "case_id": "OCC-1|OVG-VS-001",
+      "axis": "transformation_outcome",
+      "value": "normalisesTo",
+      "strength": "adjudicated",
+      "split": "development",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-A",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      },
+      "target_standard_id": "OVG-VS-001"
+    },
+    {
+      "case_id": "OCC-9",
+      "axis": "component_kind",
+      "value": "clinical_collection",
+      "strength": "adjudicated",
+      "split": "final",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-B",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-9",
+      "axis": "eligibility",
+      "value": "linkable",
+      "strength": "adjudicated",
+      "split": "final",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-B",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-9",
+      "axis": "role",
+      "value": "vaccination",
+      "strength": "double_adjudicated",
+      "split": "final",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-B",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    },
+    {
+      "case_id": "OCC-10",
+      "axis": "role",
+      "value": "screening",
+      "strength": "weak",
+      "split": "calibration",
+      "study_id": "SYNTH-1",
+      "form_lineage": "LIN-C",
+      "provenance": {
+        "adjudicator": "synthetic-fixture",
+        "independent_of_pipeline_output": true,
+        "notes": "Synthetic. Not a real adjudication. See README.md."
+      }
+    }
+  ]
+}

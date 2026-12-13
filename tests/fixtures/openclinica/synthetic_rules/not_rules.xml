@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC FIXTURE. Well-formed XML that is not a rules export. -->
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3">
+  <Study OID="S_SYNTH">
+    <GlobalVariables>
+      <StudyName>Synthetic study</StudyName>
+    </GlobalVariables>
+  </Study>
+</ODM>

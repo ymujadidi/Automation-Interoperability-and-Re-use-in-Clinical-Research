@@ -1,0 +1,49 @@
+{
+  "note": "Template. Each entry declares one source lineage: a study form package that is read as a unit and is never divided between partitions. The original declarations named study forms and are not distributed. Replace the paths with authorised local files. See docs/INPUT_FORMATS.md.",
+  "sources": [
+    {
+      "lineage_id": "redcap-example-a",
+      "platform": "redcap",
+      "path": "data/source/redcap_example_a.csv",
+      "study_id": null,
+      "contamination": "untouched",
+      "contamination_note": "Not used during development.",
+      "influenced_development": false,
+      "outputs_inspected": false,
+      "use_for_development": false
+    },
+    {
+      "lineage_id": "redcap-example-b",
+      "platform": "redcap",
+      "path": "data/source/redcap_example_b.csv",
+      "study_id": "EXAMPLE-STUDY",
+      "contamination": "developed_this_pipeline",
+      "contamination_note": "Used while the import and classification rules were written.",
+      "influenced_development": true,
+      "outputs_inspected": true,
+      "use_for_development": true
+    },
+    {
+      "lineage_id": "openclinica-example-a",
+      "platform": "openclinica3",
+      "path": "data/source/openclinica_example_a.xls",
+      "study_id": null,
+      "contamination": "model_drafted_labels",
+      "contamination_note": "Labels for this form were first drafted by a model.",
+      "influenced_development": false,
+      "outputs_inspected": true,
+      "use_for_development": true
+    },
+    {
+      "lineage_id": "openclinica-example-b",
+      "platform": "openclinica3",
+      "path": "data/source/openclinica_example_b.xls",
+      "study_id": null,
+      "contamination": "foreign_system_predictions",
+      "contamination_note": "Predictions from another system exist for this form.",
+      "influenced_development": false,
+      "outputs_inspected": false,
+      "use_for_development": false
+    }
+  ]
+}
